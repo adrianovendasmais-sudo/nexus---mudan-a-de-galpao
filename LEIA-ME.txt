@@ -1,0 +1,36 @@
+APP INSTALÁVEL — Transferência do Galpão (PWA)
+
+O QUE É
+O mesmo sistema, mas como aplicativo no celular (ícone na tela, abre sem barra do navegador),
+abrindo mesmo sem internet e guardando as gravações para enviar quando a conexão voltar.
+Os dados continuam na SUA planilha, pelo Apps Script.
+
+PASSO 1 — Apps Script
+ 1. Cole o novo Code.gs (versão 2026-12-08-l). Ele ganhou a função doPost.
+ 2. Implantar > Gerenciar implantações > Editar > Nova versão.
+    Acesso: "Qualquer pessoa" (obrigatório para o app instalado;
+    o login e a senha do sistema continuam protegendo os dados).
+ 3. Copie o endereço da implantação (termina em /exec).
+
+PASSO 2 — Hospedar esta pasta (precisa de https)
+Qualquer hospedagem de arquivos estáticos serve. A mais simples:
+ - Seu fluxo: suba os arquivos para o GitHub e conecte o repositório ao Cloudflare Pages
+   (Framework: None · Build command: vazio · Output directory: / ou a pasta onde estiverem). Veja README.md.
+Mantenha juntos: index.html, manifest.webmanifest, sw.js, config.js e os 4 ícones .png.
+
+PASSO 3 — Primeiro uso
+ 1. Abra o link no celular. Na tela de login, cole o endereço /exec e toque em "Salvar endereço".
+    (Para todos já abrirem sem digitar: coloque o endereço em config.js, na linha window.API_URL = '...';)
+ 2. Instalar:
+    - Android (Chrome): botão "Instalar aplicativo" na tela de login, ou menu ⋮ > Instalar app.
+    - iPhone (Safari): Compartilhar > Adicionar à Tela de Início.
+
+COMO FUNCIONA SEM INTERNET
+ - O app abre e mostra os últimos dados carregados.
+ - Frequência, lançamentos, produção, atualização de demandas e separação de pedido ficam
+   guardados no aparelho e são enviados sozinhos quando a internet volta (aparece "N pendentes").
+ - Cadastros, importações e configurações exigem internet.
+
+ATUALIZAÇÕES
+Ao trocar o index.html, suba de novo a pasta. Para forçar a renovação, mude o texto V em sw.js.
+O sistema pelo link antigo do Apps Script continua funcionando normalmente.
