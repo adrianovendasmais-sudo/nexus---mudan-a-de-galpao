@@ -1,4 +1,4 @@
-APP INSTALÁVEL — Transferência do Galpão (PWA)
+APP INSTALÁVEL — NEXUS (PWA)
 
 O QUE É
 O mesmo sistema, mas como aplicativo no celular (ícone na tela, abre sem barra do navegador),

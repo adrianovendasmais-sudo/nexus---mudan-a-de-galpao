@@ -1,7 +1,7 @@
 {
-  "name": "Transferência do Galpão — Paraíba Plast",
-  "short_name": "Galpão PB Plast",
-  "description": "Acompanhamento da mudança do galpão: demandas, frequência, produção e separação de pedidos.",
+  "name": "NEXUS — Paraíba Plast",
+  "short_name": "NEXUS",
+  "description": "NEXUS: acompanhamento da mudança do galpão: demandas, frequência, produção e separação de pedidos.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

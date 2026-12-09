@@ -18,7 +18,7 @@
  function post(body){const u=url();if(!u)return Promise.reject(Object.assign(new Error('Informe o endereço do sistema (Apps Script) na tela de login.'),{semUrl:true}));
   return fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),redirect:'follow'})
    .then(r=>r.text().then(t=>{let j;try{j=JSON.parse(t)}catch(e){throw new Error('Resposta inválida do servidor. Confira o endereço /exec e se a implantação está como "Qualquer pessoa".')}if(j.e)throw new Error(j.e);return j.d}),
-    err=>{err.offline=true;throw err})}
+    err=>{err.offline=true;if(navigator.onLine!==false)err.message='Não consegui falar com o servidor (Apps Script). Confira: 1) o Code.gs novo (com doPost) foi colado e publicado em Implantar > Nova versão; 2) a implantação está com acesso "Qualquer pessoa" e executa como "Eu"; 3) o endereço é o da implantação e termina em /exec.';throw err})}
  const tok=()=>{try{return typeof TOKEN!=='undefined'&&TOKEN||LS('tk')||''}catch(e){return LS('tk')||''}};
  let flushing=false;
  window.pwaFlush=async function(){if(flushing||!q().length||!navigator.onLine)return;flushing=true;let enviados=0,perdidos=0;
@@ -47,12 +47,12 @@
  // manifest, ícones e service worker (só quando hospedado fora do Apps Script)
  try{const add=(t,o)=>{const e=document.createElement(t);Object.assign(e,o);document.head.appendChild(e)};
   add('link',{rel:'manifest',href:'manifest.webmanifest'});add('link',{rel:'apple-touch-icon',href:'apple-touch-icon.png'});
-  [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-status-bar-style','black-translucent'],['apple-mobile-web-app-title','Galpão PB Plast']].forEach(([n,c])=>add('meta',{name:n,content:c}));
+  [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-status-bar-style','black-translucent'],['apple-mobile-web-app-title','NEXUS']].forEach(([n,c])=>add('meta',{name:n,content:c}));
   if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
 })();
 </script>
 
-<title>Transferência do Galpão</title>
+<title>NEXUS</title>
 <style>
 :root{--bg:#061b22;--s1:#0a2631;--s2:#0e3040;--side:#041319;--line:rgba(130,195,210,.15);--line2:rgba(130,195,210,.28);--tx:#e9f5f7;--mut:#7fa3ad;--y:#c8f23a;--cy:#22d3ee;
 --ui:"Plus Jakarta Sans",Inter,"Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
@@ -367,6 +367,8 @@ main{padding-bottom:0}.ban{margin:28px -32px 0;padding:16px 32px;border:0;border
 @media print{.hbanner,.htop,.swoosh,.ban svg,#dban,.ib{display:none!important}.ph2{min-height:0}}
 </style>
 <style id="lgx">
+.lgtag{font:700 13px var(--ui,inherit);letter-spacing:.14em;text-transform:uppercase;color:#4f8a10;margin:4px 0 14px}.lgbrand h1{letter-spacing:.06em}
+
 
 .kb4{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
 #dem.vq .kb4{display:grid}#dem.vq #dt,#dem.vq #dSeg{display:none}
@@ -387,7 +389,7 @@ main{padding-bottom:0}.ban{margin:28px -32px 0;padding:16px 32px;border:0;border
 #pLb{margin-bottom:12px}
 @media screen and (max-width:800px){.ptb{flex-wrap:wrap!important;overflow:visible!important}.ptb .seg{flex-wrap:nowrap;flex:1 1 auto}.ptb .seg button{padding:8px 10px;flex:1}#pOrd{flex:1 1 150px}.ptb .btn{flex:1 1 auto}#pLs{overflow-x:auto;scrollbar-width:none}#pLs button{white-space:nowrap}}
 
-.lgx2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.lgx2 a{font-size:12px;color:var(--mut)}#pwaInst{background:none;border:1px solid var(--line2);color:var(--tx);border-radius:999px;padding:7px 12px;font:600 12px inherit;cursor:pointer}#lgCfg{margin-top:8px}
+.lgx2 #lgTest{font-size:12px;color:var(--mut)}.lgx2{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.lgx2 a{font-size:12px;color:var(--mut)}#pwaInst{background:none;border:1px solid var(--line2);color:var(--tx);border-radius:999px;padding:7px 12px;font:600 12px inherit;cursor:pointer}#lgCfg{margin-top:8px}
 .live b{font-weight:700;color:#fbbf24}
 
 .htop{gap:10px;flex-wrap:wrap}.live{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:rgba(3,22,36,.6);color:var(--mut);border-radius:999px;padding:7px 12px;font:600 12px inherit;cursor:pointer}
@@ -592,7 +594,7 @@ main{padding-bottom:0}.ban{margin:28px -32px 0;padding:16px 32px;border:0;border
 <section id="painel" class="view on">
   <header class="ph2">
     <div class="hbanner" aria-hidden="true"></div>
-    <div class="htitle"><h1>Projeto de Transferência <em>do Galpão</em></h1><div class="hloc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" fill="currentColor"/><circle cx="12" cy="10" r="2.5" fill="#02111d" stroke="none"/></svg>Conde-PB</div></div>
+    <div class="htitle"><h1>NEXUS <em>Transferência do Galpão</em></h1><div class="hloc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" fill="currentColor"/><circle cx="12" cy="10" r="2.5" fill="#02111d" stroke="none"/></svg>Conde-PB</div></div>
     <div class="htop"><div class="who">Olá, <b id="whoN">Gerência</b></div><div class="datepill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="hojeTxt"></span></div><button class="live" id="live" title="Atualizar agora"><i></i><span id="liveT">ao vivo</span></button></div>
     <div class="rob">Perfil Gerência: você acompanha tudo em tempo real, somente leitura.</div>
     <button class="ftoggle" id="fToggle" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>Filtros</button>
@@ -728,17 +730,17 @@ main{padding-bottom:0}.ban{margin:28px -32px 0;padding:16px 32px;border:0;border
 </section>
 <div class="ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l8 4V6L7 10H4a1 1 0 0 0-1 1z" fill="currentColor"/><path d="M18 9a4 4 0 0 1 0 6"/></svg><strong>Juntos, vamos concluir essa mudança com excelência!</strong><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="#3b82f6" stroke="#3b82f6"/><path d="M9 12l2 2 4-4" stroke="#fff"/></svg>Segurança em primeiro lugar</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12l5-5 4 3 4-2 7 6" stroke="#22d3ee"/><path d="M7 17l3 2 3-2 4 1" stroke="#22d3ee"/></svg>Equipe alinhada</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-6M12 20V8M18 20V4" stroke="#3b82f6"/></svg>Resultados sustentáveis</span><em>Paraíba Plast • Conde-PB</em></div>
 </main>
-<div id="login"><div class="lgbrand"><h1>Transferência<br><em>do Galpão</em></h1>
+<div id="login"><div class="lgbrand"><h1>NEXUS</h1><div class="lgtag">Transferência do Galpão · Paraíba Plast</div>
   <p>Acompanhamento da mudança em tempo real: equipes, demandas e frequência em um só lugar.</p>
   <div class="lgbars" aria-hidden="true"><div class="bar" style="--c:#c8f23a"><i style="width:86%"></i></div><div class="bar" style="--c:#22d3ee"><i style="width:64%"></i></div><div class="bar" style="--c:#8b5cf6"><i style="width:42%"></i></div><div class="bar" style="--c:#facc15"><i style="width:73%"></i></div></div>
   <div class="lgfoot">Paraíba Plast · Conde-PB</div></div><div class="box"><h2 id="lgH">PARAÍBA PLAST</h2>
-  <div style="font-size:12px;color:var(--mut)" id="lgSub">Transferência do Galpão</div>
+  <div style="font-size:12px;color:var(--mut)" id="lgSub">NEXUS · Paraíba Plast</div>
   <label class="f" id="lgN" style="display:none">Nome<input id="lgNome"></label>
   <label class="f">Usuário<input id="lgUser" autocapitalize="off" autocomplete="username" spellcheck="false"></label>
   <label class="f">Senha<span class="pw"><input id="lgPass" type="password" autocomplete="current-password"><button type="button" id="lgEye" aria-label="Mostrar senha">Mostrar</button></span></label>
   <button class="btn" id="lgBtn">Entrar</button><div id="lgErr" role="alert"></div>
   <div id="lgCfg" style="display:none"><label class="f">Endereço do sistema (Apps Script, termina em /exec)<input id="lgUrl" placeholder="https://script.google.com/macros/s/.../exec" autocapitalize="off" spellcheck="false"></label><button class="btn s" id="lgUrlSave" type="button">Salvar endereço</button></div>
-  <div class="lgx2"><a href="#" id="lgCfgLink" style="display:none">Endereço do sistema</a><button type="button" id="pwaInst" style="display:none">Instalar aplicativo</button></div></div></div>
+  <div class="lgx2"><a href="#" id="lgCfgLink" style="display:none">Endereço do sistema</a><a href="#" id="lgTest" style="display:none">Testar conexão</a><button type="button" id="pwaInst" style="display:none">Instalar aplicativo</button></div></div></div>
 <div id="rep"></div><div id="pdfp"></div>
 <div id="mod" class="modal"><div class="mbox" id="mbox"></div></div>
 <div id="verbar" style="display:none;position:fixed;top:0;left:0;right:0;background:#ef4444;color:#fff;padding:8px 14px;font-size:13px;z-index:60;text-align:center"></div>
@@ -948,7 +950,7 @@ $('cTit').onclick=()=>{$('cBody').style.display=$('cBody').style.display==='none
 window.edC=id=>{const c=D.colab.find(x=>x.id===id);if(!c)return;EDC=id;$('cBody').style.display='';$('cN').value=c.nome;$('cF').value=c.funcao;$('cS').value=c.setor;$('cL').value=c.lider;
   $('cTit').textContent='Editar colaborador';$('cSave').textContent='Salvar alterações';$('cCancel').style.display='';window.scrollTo(0,0)};
 window.delC=async id=>{if(await ask('Excluir este colaborador?','Excluir','O histórico de presença dele deixa de aparecer.'))try{setData(await run('deleteColaborador',id));if(EDC===id)cadReset();toast('Excluído')}catch(e){toast(msg(e))}};
-const VER_FRONT='2026-12-08-l';
+const VER_FRONT='2026-12-08-n';
 let TOKEN='',ME=null,USERS=[],EDD='';
 $('tI').innerHTML='<option value="">Nenhum (só acompanhamento)</option>'+IND.map(i=>`<option value="${i.k}">${i.n}</option>`).join('');
 const metaInd=k=>{const lf=ME&&ME.perfil==='lider'?ME.lider:$('fLid').value,ds=(D.demandas||[]).filter(d=>d.indicador===k&&(!lf||d.lider===lf)),sd=ds.reduce((a,d)=>a+(d.meta||0),0);
@@ -1096,14 +1098,14 @@ window.relatorio=()=>{
   const filtros=[lf?'Liderança: '+esc(lf):'Todas as lideranças',sf?'Setor: '+esc(sf):'',(de||ate)?'Período: '+(de?br(de):'início')+' a '+(ate?br(ate):'hoje'):'Todo o período'].filter(Boolean).join(' · ');
   const tb=(cab,corpo,vazio)=>corpo?'<table><thead><tr>'+cab.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+corpo+'</tbody></table>':'<p>'+vazio+'</p>';
   $('rep').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #b30f1f;padding-bottom:10px">'+(LOGO?'<img src="'+LOGO+'" style="max-height:40px">':'<b style="font-size:18px">PARAÍBA PLAST</b>')+
-   '<div style="text-align:right"><h1>Relatório de acompanhamento</h1><div>Transferência do Galpão · Conde-PB</div></div></div>'+
+   '<div style="text-align:right"><h1>Relatório de acompanhamento</h1><div>NEXUS · Transferência do Galpão · Conde-PB</div></div></div>'+
    '<p style="margin:8px 0 0">'+filtros+' · Emitido em '+new Date().toLocaleString('pt-BR')+'</p>'+
    '<h2>1. Resumo da mudança</h2><div class="rk"><div><b>'+pcDem(dem)+'%</b><span>% da mudança (demandas)</span></div><div><b>'+dem.length+'</b><span>Demandas</span></div><div><b>'+cc('concluida')+'</b><span>Concluídas</span></div><div><b>'+cc('andamento')+'</b><span>Em andamento</span></div><div><b>'+late.length+'</b><span>Atrasadas</span></div></div>'+
    '<h2>2. Indicadores</h2>'+tb(['Indicador','Realizado','Meta','% da meta'],ir,'')+
    '<h2>3. Desempenho por liderança</h2>'+tb(['Liderança','Demandas','Concluídas','Atrasadas','% da mudança'],lr,'Nenhuma demanda cadastrada.')+
    '<h2>4. Demandas atrasadas</h2>'+tb(['Demanda','Liderança','Prazo','Andamento'],tr,'Nenhuma demanda atrasada.')+
    '<h2>5. Frequência de '+br(dia)+'</h2>'+(Object.keys(mk).length?tb(['Liderança','Equipe','Presentes','Ausências','Sem registro'],fr,''):'<p>Sem frequência lançada nesta data.</p>')+
-   '<div class="ft">Documento gerado pelo sistema Transferência do Galpão — Paraíba Plast. Emitido por '+esc(ME.nome)+'.</div>';
+   '<div class="ft">Documento gerado pelo sistema NEXUS — Paraíba Plast. Emitido por '+esc(ME.nome)+'.</div>';
   $('paper').innerHTML=$('rep').innerHTML;showView('rel')};
 window.imprimirRel=()=>{document.body.classList.add('prt-rep');setTimeout(()=>window.print(),80)};
 function spark(rows,k,c){const ds=[...new Set(rows.map(x=>x.data))].sort().slice(-14);if(ds.length<2)return '';let a=0;
@@ -1308,7 +1310,7 @@ function pPdf(modo){closeMod();const p=D.pedidos.find(x=>x.id===PID);if(!p||!PIT
      '</tbody><tfoot><tr><td class="l" colspan="4">Total · '+L.length+' item(ns)</td><td>'+q2(L.reduce((a,x)=>a+x.separada,0))+'</td><td></td></tr></tfoot></table>'+
      (fora?'<div class="nt">'+fora+' item(ns) do pedido ainda sem quantidade separada não constam neste documento.</div>':'')+
      '<div class="sg"><div>Separado por</div><div>Conferido por</div><div>Recebido por</div></div>'}
-  $('pdfp').innerHTML=h+'<div class="ft">Paraíba Plast · Transferência do Galpão</div>';
+  $('pdfp').innerHTML=h+'<div class="ft">Paraíba Plast · NEXUS</div>';
   const t0=document.title;document.title=p.numero+(modo==='full'?'_completo':'_separado');document.body.classList.add('prt-ped');
   const fim=()=>{document.body.classList.remove('prt-ped');document.title=t0;window.removeEventListener('afterprint',fim)};window.addEventListener('afterprint',fim);setTimeout(()=>window.print(),120)}
 window.pPdf=pPdf;
@@ -1383,7 +1385,12 @@ $('live').onclick=()=>liveTick(true);
 (function(){
  if(!window.PWA)return;
  const LSg=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
- const cfg=$('lgCfg'),link=$('lgCfgLink');link.style.display='';
+ const cfg=$('lgCfg'),link=$('lgCfgLink');link.style.display='';$('lgTest').style.display='';
+ $('lgTest').onclick=e=>{e.preventDefault();const E=$('lgErr');E.style.color='#9fb4c4';E.textContent='Testando conexão…';
+  const u=(window.API_URL||LSg('api_url')).trim();if(!u){E.style.color='';E.textContent='Informe antes o endereço do sistema.';return}
+  fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'statusLogin'})}).then(r=>r.text()).then(t=>{let j=null;try{j=JSON.parse(t)}catch(x){}
+   E.style.color='';if(j&&'d'in j){E.style.color='#b6f23a';E.textContent='Conexão OK ✓ O servidor respondeu. Agora é só entrar.'}
+   else E.textContent='O endereço respondeu, mas não é o Code.gs novo: falta a função doPost ou a implantação não foi atualizada (Implantar > Gerenciar implantações > Editar > Nova versão).'}).catch(()=>{E.style.color='';E.textContent='Sem resposta do endereço. Verifique se ele termina em /exec e se o acesso da implantação está como "Qualquer pessoa".'})};
  if(!(window.API_URL||LSg('api_url'))){cfg.style.display='block'}
  link.onclick=e=>{e.preventDefault();$('lgUrl').value=window.API_URL||LSg('api_url');cfg.style.display=cfg.style.display==='none'?'block':'none'};
  $('lgUrlSave').onclick=()=>{const v=$('lgUrl').value.trim();if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(v)&&!/^https:\/\/script\.google\.com\/macros\/.+/.test(v)){$('lgErr').textContent='Endereço inválido. Use o link da implantação, que termina em /exec.';return}
@@ -1421,7 +1428,7 @@ window.edD=id=>{const d=D.demandas.find(x=>x.id===id);EDD=id;$('dForm').style.di
 window.delD=async id=>{if(await ask('Excluir esta demanda?','Excluir'))try{setData(await run('deleteDemanda',id));toast('Excluída')}catch(e){toast('Erro')}};
 const ADM=()=>!!(ME&&ME.perfil==='admin');
 function ss(k,v){const S=window.PWA?localStorage:sessionStorage;try{if(v===undefined)return S.getItem(k);if(v===null)S.removeItem(k);else S.setItem(k,v)}catch(e){return null}}
-function showLogin(first){window.FIRST=first;$('login').style.display='flex';$('lgN').style.display=first?'':'none';$('lgBtn').textContent=first?'Criar administrador':'Entrar';$('lgSub').textContent=first?'Primeiro acesso: crie o administrador':'Transferência do Galpão'}
+function showLogin(first){window.FIRST=first;$('login').style.display='flex';$('lgN').style.display=first?'':'none';$('lgBtn').textContent=first?'Criar administrador':'Entrar';$('lgSub').textContent=first?'Primeiro acesso: crie o administrador':'NEXUS · Paraíba Plast'}
 function boot(){TOKEN=ss('tk')||'';try{ME=JSON.parse(ss('me')||'null')}catch(e){ME=null}
   if(TOKEN&&ME)return enter();
   google.script.run.withSuccessHandler(r=>showLogin(r.semUsuarios)).statusLogin()}
