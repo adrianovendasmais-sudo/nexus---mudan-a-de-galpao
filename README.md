@@ -1,4 +1,4 @@
-# NEXUS — PWA (Paraíba Plast)
+# NEXXUS — PWA (Paraíba Plast)
 
 App estático (sem build). Fala com o Apps Script pelo endereço `/exec` e guarda dados/gravações no aparelho para uso offline.
 

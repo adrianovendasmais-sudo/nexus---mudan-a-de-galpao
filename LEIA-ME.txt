@@ -1,4 +1,4 @@
-APP INSTALÁVEL — NEXUS (PWA)
+APP INSTALÁVEL — NEXXUS (PWA)
 
 O QUE É
 O mesmo sistema, mas como aplicativo no celular (ícone na tela, abre sem barra do navegador),
