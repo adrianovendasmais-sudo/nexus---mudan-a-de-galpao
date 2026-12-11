@@ -870,6 +870,57 @@ body .kmv{min-height:28px;padding:3px 26px 3px 9px;font-size:12px;border-radius:
  #instBar{bottom:78px}
 }
 </style>
+<style id="mobcss2">
+@media screen and (max-width:800px){
+ .fleg{display:flex;flex-wrap:wrap;gap:4px 12px;font:500 11px Inter,system-ui,sans-serif;color:var(--mut);margin:0 2px 10px}
+ .fleg span{display:inline-flex;align-items:center;gap:5px}.fleg i{width:8px;height:8px;border-radius:3px;background:var(--c)}.fleg b{color:var(--tx);font-weight:700}
+ .fcd{padding:11px 12px;margin-bottom:9px}
+ .fcd-h{margin-bottom:9px}.fcd-h .avt{width:32px;height:32px;font-size:11px}.fcd-h b{font-size:14px}.fcd-h small{font-size:11.5px}
+ .fcd-h .ib{width:34px;height:34px}
+ .chips{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+ .chips .ch{min-height:40px;padding:0;font:800 12.5px Inter,system-ui,sans-serif;border-radius:9px;display:flex;align-items:center;justify-content:center}
+ .chips .ch small{display:none}
+ .dc{padding:12px 13px;margin-bottom:10px}
+ .dc .kmvw{margin-top:8px}.dc .kmv{max-width:none;min-height:38px!important}
+ .kmvw span{flex:none}
+ /* relatório */
+ #frOv{padding:12px}
+ #frOv .frbar{gap:8px}#frOv .frbar .btn{min-height:40px;padding:0 12px;font-size:13px}
+ #frOv .frk{grid-template-columns:repeat(2,1fr);gap:8px}
+ #frOv .frk div{padding:8px 10px}#frOv .frk b{font-size:19px}
+ #frOv td:first-child,#frOv th:first-child{position:sticky;left:0;background:#0b1a33;z-index:1}
+ #frOv th,#frOv td{padding:5px 6px}
+}
+</style>
+<style id="mobcss3">
+@media screen and (max-width:800px){
+ /* topo da Frequência mais compacto */
+ body #fk{grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:6px!important;margin-bottom:10px!important}
+ body #fk .kpi{grid-column:span 3!important;padding:7px 8px!important;border-radius:11px}
+ body #fk .kpi:nth-child(n+5){grid-column:span 4!important}
+ body #fk .kpi .n{font-size:9px!important;line-height:1.15;white-space:normal;letter-spacing:.02em}
+ body #fk .kpi .v{font-size:20px!important;margin:2px 0 0!important}
+ #freq .nobp{display:flex;gap:6px;margin-bottom:10px}
+ #freq .nobp .btn{flex:1 1 0;min-width:0;min-height:40px;padding:0 6px;font-size:12px;white-space:nowrap}
+ #freq .nobp .btn:first-child{flex:1.7 1 0;grid-column:auto}
+ #freq .card{margin-bottom:10px}
+ #freq h1 small{display:none}
+ #freq>h1{margin-bottom:10px!important}
+ #freq .filters{gap:6px!important}
+ #cTit{margin:0!important}
+ /* grade semana/mês */
+ #gcard .msub{display:none}
+ #gcard #gleg{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:none}
+ #gcard #gleg::-webkit-scrollbar{display:none}#gcard #gleg>*{flex:none}
+ #freq .gt .nm{position:sticky;left:0;min-width:0;width:96px;max-width:96px;font-size:12px;line-height:1.15;white-space:normal;padding:4px 6px 4px 0;background:#06182a;z-index:2}
+ #freq .gt .nm .avt{display:none}
+ #freq .gt .t1,#freq .gt .t2,#freq .gt .t3{position:static;min-width:46px;width:46px;font-size:11px}
+ #freq .gt .fc{width:34px;height:34px;border-radius:8px}
+ #freq .gt th.gd{min-width:38px}
+ #gInfo:empty{display:none}
+ #freq .gt th.nm{font-size:9px}
+}
+</style>
 </head><body>
 <div class="mbar" id="mbar"><div class="mlogo" id="mlogo"></div><div class="mtitle" id="mtitle">Painel Geral</div><button class="mref" id="mref" aria-label="Atualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><button class="mav" id="mav" aria-label="Menu"></button></div>
 <aside>
@@ -1324,7 +1375,7 @@ $('cTit').onclick=()=>{$('cBody').style.display=$('cBody').style.display==='none
 window.edC=id=>{const c=D.colab.find(x=>x.id===id);if(!c)return;EDC=id;$('cBody').style.display='';$('cN').value=c.nome;$('cF').value=c.funcao;$('cS').value=c.setor;$('cL').value=c.lider;
   $('cTit').textContent='Editar colaborador';$('cSave').textContent='Salvar alterações';$('cCancel').style.display='';window.scrollTo(0,0)};
 window.delC=async id=>{if(await ask('Excluir este colaborador?','Excluir','O histórico de presença dele deixa de aparecer.'))try{setData(await run('deleteColaborador',id));if(EDC===id)cadReset();toast('Excluído')}catch(e){toast(msg(e))}};
-const VER_FRONT='2026-12-08-ad';const COMPAT_FRONT=2;
+const VER_FRONT='2026-12-08-af';const COMPAT_FRONT=2;
 let TOKEN='',ME=null,USERS=[],EDD='';
 $('tI').innerHTML='<option value="">Nenhum (só acompanhamento)</option>'+IND.map(i=>`<option value="${i.k}">${i.n}</option>`).join('');
 const metaInd=k=>{const lf=$('fLid').value,ds=(D.demandas||[]).filter(d=>d.indicador===k&&(!lf||d.lider===lf)),sd=ds.reduce((a,d)=>a+(d.meta||0),0);
@@ -1356,7 +1407,7 @@ function renderDem(){{const b=$('dLimpa');if(b){b.style.display=$('dLid').value?
    <div class="dc-m">${avt(d.lider)}<span>${esc(d.lider)}</span><span class="dot">·</span><span>${esc(setorDe(d.lider))}</span>${d.prazo?'<span class="dot">·</span><span>'+br(d.prazo)+'</span>':''}</div>
    <div class="dc-p"><div class="bar" style="--c:#c4f53a"><i style="width:${Math.round(prog(d)*100)}%"></i></div><b>${Math.round(prog(d)*100)}%</b></div>
    ${d.tipo==='qtd'?(temProd(d.id)?`<div class="dc-q"><span>Realizado (soma da equipe)</span><b>${nf(d.realizado)}</b><small>/ ${nf(d.meta)}</small></div>`:`<div class="dc-q"><span>Realizado</span><div class="stp2"><button onclick="qk('${d.id}',-1)">−</button><input type="number" inputmode="numeric" min="0" id="qm_${d.id}" value="${d.realizado}"><button onclick="qk('${d.id}',1)">+</button></div><small>/ ${nf(d.meta)}</small></div><div class="qq"><button onclick="qk('${d.id}',5)">+5</button><button onclick="qk('${d.id}',10)">+10</button><button onclick="qk('${d.id}',50)">+50</button><button class="go" onclick="updDemM('${d.id}')">Salvar</button></div>`):''}
-   <div class="dc-a">${d.tipo==='qtd'?`<button class="ib2" onclick="eqDem('${d.id}')">${AC.ops}<span>Equipe</span></button>`:''}${d.status==='concluida'?`<button class="ib2" onclick="stDem('${d.id}','reabrir')">${AC.undo}<span>Reabrir</span></button>`:`<button class="ib2 pri" onclick="stDem('${d.id}','concluir')">${AC.ok}<span>Concluir</span></button>`}${ADM()?`<button class="ib2" onclick="edD('${d.id}')">${AC.edit}<span>Editar</span></button><button class="ib2" onclick="delD('${d.id}')">${AC.del}<span>Excluir</span></button>`:''}</div></div>`;
+   <div class="kmvw"><span>Mover para</span><select class="kmv" title="Mudar situação" onchange="mvDem('${d.id}',this.value)"><option value="pendente" ${d.status==='pendente'?'selected':''}>Pendente</option><option value="andamento" ${d.status==='andamento'?'selected':''}>Em andamento</option><option value="concluida" ${d.status==='concluida'?'selected':''}>Concluída</option></select></div><div class="dc-a">${d.tipo==='qtd'?`<button class="ib2" onclick="eqDem('${d.id}')">${AC.ops}<span>Equipe</span></button>`:''}${d.status==='concluida'?`<button class="ib2" onclick="stDem('${d.id}','reabrir')">${AC.undo}<span>Reabrir</span></button>`:`<button class="ib2 pri" onclick="stDem('${d.id}','concluir')">${AC.ok}<span>Concluir</span></button>`}${ADM()?`<button class="ib2" onclick="edD('${d.id}')">${AC.edit}<span>Editar</span></button><button class="ib2" onclick="delD('${d.id}')">${AC.del}<span>Excluir</span></button>`:''}</div></div>`;
   const rowsT=pg.map((d,k)=>`<tr>
    <td class="num">${ini+k+1}</td><td class="desc">${esc(d.titulo)}<small>${esc(sub(d))}</small></td><td>${esc(setorDe(d.lider))}</td><td>${avt(d.lider)}${esc(d.lider)}</td><td>${d.prazo?br(d.prazo):'—'}</td>
    <td>${d.tipo==='qtd'?(temProd(d.id)?`<b>${nf(d.realizado)}</b> / ${nf(d.meta)}`:`<input type="number" min="0" id="q_${d.id}" value="${d.realizado}" style="width:84px"> / ${nf(d.meta)} <button class="ib" title="Atualizar realizado" onclick="updDem('${d.id}')">${AC.ok}</button>`):'—'}</td>
@@ -1736,7 +1787,7 @@ if(LOGO)$('mlogo').innerHTML='<img src="'+LOGO+'" alt="PB Plast">';
 window.qk=(id,n)=>{const e=$('qm_'+id);e.value=Math.max(0,(Number(e.value)||0)+n)};
 window.updDemM=id=>{const d=D.demandas.find(x=>x.id===id),v=Number($('qm_'+id).value)||0;sv(id,v,v>=d.meta?'concluida':(v>0?'andamento':'pendente'))};
 window.fsetM=(id,s)=>{const m=fmark[id]=fmark[id]||{status:'',obs:''};m.status=m.status===s?'':s;fdirty=true;document.body.classList.add('fdirty');renderFreq()};
-function fcardsHtml(cs){return cs.map(c=>{const m=fmark[c.id]||{};return '<div class="fcd"><div class="fcd-h">'+avt(c.nome)+'<div><b>'+esc(c.nome)+'</b><small>'+esc(c.funcao)+(c.funcao?' · ':'')+esc(c.setor)+'</small></div><button class="ib" onclick="edC(\''+c.id+'\')" title="Editar">'+AC.edit+'</button></div><div class="chips">'+
+function fcardsHtml(cs){return '<div class="fleg">'+ST.map(s=>'<span class="s-'+s[0]+'"><i></i><b>'+s[0]+'</b> '+s[1]+'</span>').join('')+'</div>'+cs.map(c=>{const m=fmark[c.id]||{};return '<div class="fcd"><div class="fcd-h">'+avt(c.nome)+'<div><b>'+esc(c.nome)+'</b><small>'+esc(c.funcao)+(c.funcao?' · ':'')+esc(c.setor)+'</small></div><button class="ib" onclick="edC(\''+c.id+'\')" title="Editar">'+AC.edit+'</button></div><div class="chips">'+
   ST.map(s=>'<button class="ch s-'+s[0]+(m.status===s[0]?' on':'')+'" onclick="fsetM(\''+c.id+'\',\''+s[0]+'\')">'+s[0]+'<small>'+s[1]+'</small></button>').join('')+'</div></div>'}).join('')}
 const ic2=s=>{const e=document.querySelector(s+' svg');return e?e.outerHTML:''};
 function abrirMais(){if(!ME)return;const adm=ADM(),it=(s,t,fn)=>'<button class="shi" onclick="closeMod();'+fn+'">'+ic2(s)+'<span>'+t+'</span></button>';
