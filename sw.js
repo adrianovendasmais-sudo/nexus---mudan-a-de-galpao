@@ -1,7 +1,7 @@
 /* Service worker do app Transferência do Galpão.
    - Guarda a tela do sistema (index) para abrir mesmo sem internet.
    - Nunca guarda chamadas ao Apps Script (dados): isso é feito pelo próprio app. */
-const V = 'nexus-2026-12-08-af';
+const V = 'nexus-2026-12-08-ag';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './config.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
